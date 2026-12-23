@@ -1,0 +1,17 @@
+digraph C { rankdir=BT; node[shape=record,fontname=Helvetica,fontsize=10]; edge[fontname=Helvetica,fontsize=9];
+Data[label="{«abstract» Data|- id: int\l- kode: String\l- nama: String\l|+ getJenis(): String\l}"];
+Pelanggan[label="{«abstract» Pelanggan|- noHp: String\l- info: String\l|+ getBatasServis(): int\l+ getLamaAmbil(): int\l+ getDiskon(): double\l}"];
+ItemServis[label="{«abstract» ItemServis|- stok: int\l- harga: int\l|+ hitungBiaya(jumlah): double\l+ pakaiStok(): boolean\l+ hitungDenda(hari, jumlah): double\l}"];
+Reguler[label="{Reguler|+ getBatasServis() = 3\l+ getLamaAmbil() = 3\l+ getDiskon() = 0\l}"];
+Member[label="{Member|+ getBatasServis() = 6\l+ getLamaAmbil() = 7\l+ getDiskon() = 0.10\l}"];
+Jasa[label="{Jasa|+ pakaiStok() = false\l+ hitungDenda(): 5000/hari\l}"];
+Sparepart[label="{Sparepart|+ pakaiStok() = true\l+ hitungDenda(): 2000/hari\l}"];
+Petugas[label="{Petugas|- id: int\l- username: String\l- password: String\l- nama: String\l|+ getNama(): String\l}"];
+Servis[label="{Servis|- id: int\l- no: String\l- tanggal: LocalDate\l- status: String\l|+ tambah(item, jumlah)\l+ hariTelat(tgl): int\l+ getTotalBiaya(): double\l+ getTotalDenda(): double\l}"];
+DetailServis[label="{DetailServis|- jumlah: int\l- biaya: double\l- denda: double\l- tglAmbil: LocalDate\l|+ ambil(tgl, hariTelat)\l}"];
+edge[arrowhead=onormal]; Pelanggan->Data; ItemServis->Data; Reguler->Pelanggan; Member->Pelanggan; Jasa->ItemServis; Sparepart->ItemServis;
+Servis->Pelanggan[dir=back,arrowtail=odiamond,label="aggregation 1..*"];
+DetailServis->Servis[arrowhead=diamond,label="composition 1..*"];
+Servis->Petugas[arrowhead=none,label="association *..1"];
+DetailServis->ItemServis[arrowhead=vee,label="*..1"];
+}

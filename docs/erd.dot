@@ -1,0 +1,7 @@
+digraph E { rankdir=LR; node[shape=record,fontname=Helvetica,fontsize=10]; edge[dir=both,arrowtail=tee,arrowhead=crow];
+petugas[label="{petugas|PK id\lusername\lpassword\lnama\l}"];
+pelanggan[label="{pelanggan|PK id\lkode\lnama\lno_hp\linfo\ljenis\l}"];
+item_servis[label="{item_servis|PK id\lkode\lnama\lstok\lharga\ljenis\l}"];
+servis[label="{servis|PK id\lno_servis\ltanggal\lFK pelanggan_id\lFK petugas_id\lstatus\l}"];
+detail_servis[label="{detail_servis|PK id\lFK servis_id\lFK item_id\ljumlah\lbiaya\ldenda\ltgl_ambil\l}"];
+pelanggan->servis; petugas->servis; servis->detail_servis; item_servis->detail_servis; }
